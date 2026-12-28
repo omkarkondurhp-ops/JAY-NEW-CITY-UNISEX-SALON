@@ -1,0 +1,6 @@
+{
+  "name": "JAY NEW CITY Unisex Salon",
+  "description": "Modern luxury unisex salon in Ashok Chowk, Solapur. Your Style, Our Passion – Since 2015. Haircuts, beard styling, hair colour, treatments, facials, groom packages, and head massage.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,386 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #05070b;
+  --color-royal: #0b3b91;
+  --color-gold: #f5c928;
+  --color-gold-light: #fff3b0;
+  --color-gold-deep: #c99a14;
+  --color-pure: #ffffff;
+
+  /* Single unified luxury flared serif font family across the entire website */
+  --font-display: "Cinzel", Georgia, serif;
+  --font-heading: "Cinzel", Georgia, serif;
+  --font-editorial: "Cinzel", Georgia, serif;
+  --font-sans: "Cinzel", Georgia, serif;
+  --font-mono: "Cinzel", Georgia, serif;
+}
+
+:root {
+  color-scheme: dark;
+  --obsidian: #05070b;
+  --royal: #0b3b91;
+  --gold: #f5c928;
+  --pure: #ffffff;
+}
+
+@layer base {
+  html,
+  body,
+  button,
+  input,
+  select,
+  textarea,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  a,
+  span,
+  li,
+  label,
+  option,
+  blockquote,
+  time {
+    font-family: "Cinzel", Georgia, serif;
+    font-style: normal;
+  }
+
+  html {
+    background-color: #05070b;
+    color: #ffffff;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #05070b;
+    color: #ffffff;
+    overflow-x: hidden;
+    min-height: 100vh;
+    font-weight: 500;
+    letter-spacing: 0.065em;
+  }
+}
+
+.font-display,
+.font-heading,
+.font-editorial,
+.font-sans-ui,
+.font-mono-index {
+  font-family: "Cinzel", Georgia, serif;
+  font-style: normal;
+}
+
+.font-mono-index {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Override utility italic class globally so every element retains the crisp upright luxury serif look */
+.italic {
+  font-style: normal !important;
+}
+
+/* Centerpiece display titles: fuller stroke width, wider luxury spacing, crisp clarity */
+.font-display {
+  font-weight: 700;
+  letter-spacing: 0.115em;
+}
+
+/* Pure rich Luxury Gold metallic foil only (zero white) */
+.text-gold-foil {
+  background: linear-gradient(180deg, #ffdf5c 0%, #f5c928 48%, #c99a14 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 18px rgba(245, 201, 40, 0.34)) drop-shadow(0 1px 4px rgba(0, 0, 0, 0.55));
+}
+
+.font-display.text-gold-foil {
+  -webkit-text-stroke: 0.5px rgba(245, 201, 40, 0.45);
+}
+
+/* Deep royal-gold highlighted luxury serif text for light white surfaces */
+.text-luxury-ink {
+  background: linear-gradient(180deg, #0b3b91 0%, #05070b 82%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 0.3px rgba(5, 7, 11, 0.18);
+}
+
+/* Highlighted luxury gold specification underline */
+.luxury-spec-highlight {
+  font-family: "Cinzel", Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  position: relative;
+  display: inline-block;
+}
+
+.luxury-spec-highlight::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 1.5px;
+  margin-top: 4px;
+  background: linear-gradient(90deg, #f5c928 0%, #0b3b91 100%);
+}
+
+/* Smooth diagonal gold light sheen for owner portrait frame */
+@keyframes portrait-sheen {
+  0% {
+    transform: translateX(-160%) skewX(-22deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  65% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateX(260%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.portrait-sheen-sweep {
+  animation: portrait-sheen 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards;
+}
+
+.group:hover .portrait-sheen-hover {
+  animation: portrait-sheen 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Ambient royal-gold glass surface for dark sections */
+.salon-glass {
+  background: linear-gradient(160deg, rgba(11, 59, 145, 0.14) 0%, rgba(5, 7, 11, 0.88) 60%);
+  border: 1px solid rgba(245, 201, 40, 0.28);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.salon-glass-strong {
+  background: linear-gradient(155deg, rgba(11, 59, 145, 0.24) 0%, rgba(5, 7, 11, 0.94) 55%);
+  border: 1.5px solid rgba(245, 201, 40, 0.55);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.58), 0 0 40px rgba(11, 59, 145, 0.18);
+}
+
+/* Signature slanted parallelogram button */
+.btn-slant {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  transform: skewX(-20deg);
+  border-radius: 7px;
+  border: 1.5px solid #f5c928;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms ease;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.btn-slant:hover {
+  transform: skewX(-20deg) translateY(-1.5px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48), 0 0 18px rgba(245, 201, 40, 0.3);
+}
+
+.btn-slant:active {
+  transform: skewX(-20deg) translateY(0px) scale(0.985);
+}
+
+.btn-slant:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.btn-slant-active {
+  box-shadow: 0 0 22px rgba(245, 201, 40, 0.48), 0 10px 26px rgba(11, 59, 145, 0.45);
+}
+
+.btn-slant-icon-wing {
+  background-color: #f5c928;
+  color: #05070b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.8rem;
+  border-right: 1px solid #ffffff;
+  flex-shrink: 0;
+  transition: background-color 200ms ease;
+}
+
+.btn-slant-label-wing {
+  background-color: #05070b;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0 1.25rem;
+  font-family: "Cinzel", Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.btn-slant:hover .btn-slant-label-wing {
+  background-color: #0b3b91;
+}
+
+.btn-slant-active .btn-slant-label-wing {
+  background-color: #0b3b91;
+}
+
+.btn-slant-unskew {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  transform: skewX(20deg);
+}
+
+.btn-slant-sm .btn-slant-icon-wing {
+  padding: 0 0.58rem;
+}
+
+.btn-slant-sm .btn-slant-label-wing {
+  padding: 0 0.92rem;
+  font-size: 0.8rem;
+}
+
+.btn-slant-sm {
+  height: 38px;
+}
+
+.btn-slant-md {
+  height: 46px;
+}
+
+.btn-slant-md .btn-slant-label-wing {
+  font-size: 0.9rem;
+}
+
+.btn-slant-lg {
+  height: 52px;
+}
+
+.btn-slant-lg .btn-slant-icon-wing {
+  padding: 0 1rem;
+}
+
+.btn-slant-lg .btn-slant-label-wing {
+  padding: 0 1.65rem;
+  font-size: 0.98rem;
+}
+
+/* Infinite marquee ticker */
+@keyframes salon-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-salon-marquee {
+  display: flex;
+  width: max-content;
+  animation: salon-marquee 38s linear infinite;
+}
+
+.animate-salon-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Rising ambient golden motes in hero */
+@keyframes mote-rise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.8);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.72;
+  }
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(var(--mote-drift, 18px), -120vh, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.hero-mote {
+  animation: mote-rise var(--mote-dur, 18s) linear var(--mote-delay, 0s) infinite;
+}
+
+/* Breathing hero aura */
+@keyframes aura-breathe {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.08);
+    opacity: 1;
+  }
+}
+
+.hero-aura {
+  animation: aura-breathe 7.5s ease-in-out infinite;
+}
+
+/* Logo shimmer sweep on click */
+@keyframes logo-shimmer {
+  0% {
+    transform: translateX(-140%) skewX(-24deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.92;
+  }
+  100% {
+    transform: translateX(240%) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+.logo-shimmer-sweep {
+  animation: logo-shimmer 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Hide scrollbars cleanly for mobile nav strip */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-salon-marquee,
+  .hero-mote,
+  .hero-aura,
+  .logo-shimmer-sweep,
+  .portrait-sheen-sweep,
+  .portrait-sheen-hover {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
