@@ -18,11 +18,9 @@ export interface SlantedButtonProps {
 }
 
 /**
- * Signature slanted parallelogram button shared across navbar and every action on the site.
- * Left wing: Luxury Gold (#F5C928) with Obsidian Black icon.
- * Divider: crisp 1px white vertical line.
- * Right wing: Obsidian Black (#05070B) (or Royal Blue #0B3B91 when active/hovered)
- * containing bold white Playfair Display text un-skewed upright.
+ * 2027 Spatial Interlocking Hex Medallion + Arrowhead Blade Wing button.
+ * Combines a floating hexagonal gold-framed icon crest, a luminous magnetic link bar,
+ * and a notched arrowhead blade wing with a liquid royal-blue fill sweep on hover.
  */
 export const SlantedButton: React.FC<SlantedButtonProps> = ({
   label,
@@ -40,20 +38,28 @@ export const SlantedButton: React.FC<SlantedButtonProps> = ({
   ariaLabel,
 }) => {
   const sizeClass =
-    size === 'sm' ? 'btn-slant-sm' : size === 'lg' ? 'btn-slant-lg' : 'btn-slant-md';
-  const activeClass = active ? 'btn-slant-active' : '';
+    size === 'sm' ? 'btn-razor-sm' : size === 'lg' ? 'btn-razor-lg' : 'btn-razor-md';
+  const activeClass = active ? 'btn-razor-active' : '';
   const disabledClass = disabled ? 'opacity-50 pointer-events-none' : '';
-  const fullClass = `btn-slant ${sizeClass} ${activeClass} ${disabledClass} ${className}`;
+  const fullClass = `btn-razor ${sizeClass} ${activeClass} ${disabledClass} ${className}`;
 
   const innerContent = (
     <>
-      <span className="btn-slant-icon-wing" aria-hidden="true">
-        <span className="btn-slant-unskew">{icon}</span>
+      <span className="btn-razor-crest" aria-hidden="true">
+        <span className="btn-razor-crest-core">
+          <span className="btn-razor-icon-inner">{icon}</span>
+        </span>
       </span>
-      <span className="btn-slant-label-wing">
-        <span className="btn-slant-unskew">
-          <span>{label}</span>
-          {showChevron && <ChevronRight className="w-3.5 h-3.5 text-[#F5C928]" aria-hidden="true" />}
+      <span className="btn-razor-link" aria-hidden="true" />
+      <span className="btn-razor-wing">
+        <span className="btn-razor-wing-inner">
+          {active && <span className="btn-razor-pip" aria-hidden="true" />}
+          <span className="btn-razor-label-text">
+            <span>{label}</span>
+            {showChevron && (
+              <ChevronRight className="w-3.5 h-3.5 text-[#F5C928] shrink-0" aria-hidden="true" />
+            )}
+          </span>
         </span>
       </span>
     </>

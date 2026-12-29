@@ -16,167 +16,248 @@ export const ContactPage: React.FC = () => {
   );
 
   return (
-    <div className="bg-[#05070B] text-white pb-20 lg:pb-28">
-      {/* Header */}
-      <section className="relative pt-14 pb-12 lg:pt-20 lg:pb-14 overflow-hidden">
+    <div className="bg-[#05070B] text-white">
+      {/* 2027 Spatial Location & Concierge Masthead */}
+      <section className="relative tech-dot-matrix overflow-hidden">
         <div
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 68% 58% at 50% 0%, rgba(11,59,145,0.28) 0%, transparent 72%)',
+              'radial-gradient(ellipse 68% 60% at 50% 0%, rgba(11,59,145,0.34) 0%, transparent 72%)',
           }}
         />
-        <div className="relative max-w-[1000px] mx-auto px-6 text-center">
-          <p className="font-mono-index text-xs tracking-[0.26em] uppercase text-[#F5C928] mb-4">
-            Location &amp; Desk · Solapur
-          </p>
-          <h1
-            className="font-display font-bold text-gold-foil uppercase tracking-[0.10em] leading-[1.08] mb-4 text-balance"
-            style={{ fontSize: 'clamp(2.4rem, 5vw, 4.2rem)' }}
-          >
-            Contact Us
-          </h1>
-          <p className="font-editorial italic text-lg sm:text-xl text-white/85 max-w-2xl mx-auto">
-            Visit us in Ashok Chowk, Solapur, call either salon number directly, or reach our desk
-            instantly on WhatsApp.
-          </p>
+        <div className="relative max-w-[1400px] mx-auto px-4 sm:px-8 pt-10 pb-8">
+          <div className="tech-pod tech-chamfer p-8 sm:p-12 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+            <div>
+              <p className="font-mono-index text-xs tracking-[0.26em] uppercase text-[#F5C928] mb-3">
+                Location &amp; Concierge Command · {SALON_INFO.shortLocation}
+              </p>
+              <h1
+                className="font-display font-bold text-gold-foil uppercase tracking-[0.11em] leading-[1.06] text-balance"
+                style={{ fontSize: 'clamp(2.4rem, 5.2vw, 4.3rem)' }}
+              >
+                Location &amp; Contact
+              </h1>
+            </div>
+            <p className="text-sm text-white/80 max-w-md leading-relaxed">
+              Visit us at Ashok Chowk in Solapur, call either salon number, or message our desk
+              directly on WhatsApp.
+            </p>
+          </div>
         </div>
       </section>
 
-      {/* Main 2-column grid */}
-      <section className="max-w-[1260px] mx-auto px-6 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-9 lg:gap-10 items-start">
-          {/* Left Column: Contact Details, Opening Hours, Google Maps Directions */}
-          <div className="lg:col-span-7 space-y-6">
-            {/* Card 1: Contact Details */}
-            <div className="salon-glass rounded-2xl p-7 sm:p-9 space-y-6">
-              <div className="pb-4 border-b border-[#F5C928]/25">
-                <p className="font-mono-index text-[11px] tracking-[0.22em] uppercase text-[#F5C928] mb-1">
-                  Salon Information
-                </p>
-                <h2 className="font-heading text-2xl font-semibold text-white">
-                  Contact Details
-                </h2>
-              </div>
-
-              {/* Address */}
-              <div className="flex items-start gap-3.5">
-                <MapPin className="w-5 h-5 text-[#F5C928] shrink-0 mt-0.5" aria-hidden="true" />
+      {/* Main Bento Command Deck */}
+      <section className="max-w-[1400px] mx-auto px-4 sm:px-8 pt-4 pb-20 lg:pb-28">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* Left: 3-Module Bento Grid */}
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {/* Module A: Full-span Address & Animated Radar-Grid Pin Visual */}
+            <div className="sm:col-span-2 tech-pod tech-chamfer p-7 sm:p-9 space-y-7">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#F5C928]/25 pb-4">
                 <div>
-                  <p className="font-mono-index text-[11px] tracking-[0.18em] uppercase text-white/55 mb-1">
-                    Address
+                  <p className="font-mono-index text-[11px] tracking-[0.24em] uppercase text-[#F5C928] mb-1">
+                    01 · Location Coordinates
                   </p>
-                  <p className="text-[15px] text-white/90 leading-relaxed">
-                    {SALON_INFO.address}
-                  </p>
+                  <h2 className="font-heading text-2xl font-bold text-white">
+                    Salon Address
+                  </h2>
                 </div>
+                <span className="text-[11px] uppercase tracking-[0.2em] text-[#F5C928]">
+                  Solapur · 413006
+                </span>
               </div>
 
-              {/* Phone */}
-              <div className="pt-2 flex items-start gap-3.5">
-                <Phone className="w-5 h-5 text-[#F5C928] shrink-0 mt-0.5" aria-hidden="true" />
-                <div className="space-y-2">
-                  <p className="font-mono-index text-[11px] tracking-[0.18em] uppercase text-white/55">
-                    Phone
-                  </p>
-                  <div className="space-y-2">
-                    {SALON_INFO.phones.map((phone) => (
-                      <a
-                        key={phone.tel}
-                        href={`tel:${phone.tel}`}
-                        className="block font-mono-index text-base text-white/95 hover:text-[#F5C928] transition-colors"
-                      >
-                        {phone.display}
-                      </a>
-                    ))}
+              {/* Animated Non-Spinning Radar Grid Pin Visual */}
+              <div className="relative h-56 w-full overflow-hidden border border-[#F5C928]/35 bg-[#05070B] tech-chamfer-sm flex items-center justify-center">
+                <svg
+                  className="absolute inset-0 w-full h-full opacity-55"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <pattern
+                      id="radar-grid-2027"
+                      width="36"
+                      height="36"
+                      patternUnits="userSpaceOnUse"
+                    >
+                      <path
+                        d="M 36 0 L 0 0 0 36"
+                        fill="none"
+                        stroke="#0B3B91"
+                        strokeWidth="1"
+                      />
+                    </pattern>
+                  </defs>
+                  <rect width="100%" height="100%" fill="url(#radar-grid-2027)" />
+                  <line
+                    x1="0"
+                    y1="50%"
+                    x2="100%"
+                    y2="50%"
+                    stroke="#F5C928"
+                    strokeOpacity="0.28"
+                    strokeDasharray="6 6"
+                  />
+                  <line
+                    x1="50%"
+                    y1="0"
+                    x2="50%"
+                    y2="100%"
+                    stroke="#F5C928"
+                    strokeOpacity="0.28"
+                    strokeDasharray="6 6"
+                  />
+                </svg>
+
+                <div
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      'radial-gradient(circle at 50% 50%, rgba(11,59,145,0.42) 0%, transparent 66%)',
+                  }}
+                />
+
+                {/* Pulsing Beacon Rings */}
+                <div className="relative flex items-center justify-center">
+                  <span
+                    className="tech-ping-ring absolute w-20 h-20 border border-[#F5C928]/70 rotate-45"
+                    aria-hidden="true"
+                  />
+                  <span
+                    className="tech-ping-ring absolute w-14 h-14 border border-[#FFFFFF]/50 rotate-45"
+                    style={{ animationDelay: '0.9s' }}
+                    aria-hidden="true"
+                  />
+                  <div className="relative z-10 w-12 h-12 bg-[#0B3B91] border-2 border-[#F5C928] flex items-center justify-center shadow-[0_0_28px_rgba(245,201,40,0.45)] tech-chamfer-sm">
+                    <MapPin className="w-6 h-6 text-[#F5C928]" aria-hidden="true" />
                   </div>
                 </div>
+
+                {/* Corner coordinate tags */}
+                <span className="absolute top-3 left-3 text-[10px] font-mono-index tracking-[0.2em] uppercase text-[#F5C928]">
+                  Ashok Chowk
+                </span>
+                <span className="absolute bottom-3 right-3 text-[10px] font-mono-index tracking-[0.2em] uppercase text-white/75">
+                  MIDC Road
+                </span>
               </div>
 
-              <div className="pt-4 border-t border-white/12">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+                <p className="text-sm sm:text-[15px] text-white/90 leading-relaxed max-w-lg">
+                  {SALON_INFO.address}
+                </p>
                 <SlantedButton
-                  label="WhatsApp"
-                  icon={<MessageCircle className="w-4 h-4" strokeWidth={2.2} />}
-                  size="md"
-                  href={primaryWaUrl}
+                  href={SALON_INFO.mapsUrl}
                   target="_blank"
-                  showChevron
+                  rel="noopener noreferrer"
+                  size="md"
+                  label="Open Directions"
+                  icon={<ExternalLink className="w-4 h-4" />}
+                  active
                 />
               </div>
             </div>
 
-            {/* Card 2: Opening Hours (verbatim) */}
-            <div className="salon-glass rounded-2xl p-7 sm:p-9">
-              <div className="flex items-center gap-3 pb-4 mb-5 border-b border-[#F5C928]/25">
-                <Clock className="w-5 h-5 text-[#F5C928]" aria-hidden="true" />
-                <h2 className="font-heading text-2xl font-semibold text-white">
-                  Opening Hours
-                </h2>
+            {/* Module B: Verbatim Opening Hours Console */}
+            <div className="tech-pod tech-chamfer p-7 space-y-6">
+              <div className="flex items-center justify-between gap-3 border-b border-[#F5C928]/25 pb-4">
+                <div>
+                  <p className="font-mono-index text-[11px] tracking-[0.22em] uppercase text-[#F5C928] mb-1">
+                    02 · Schedule
+                  </p>
+                  <h2 className="font-heading text-xl font-bold text-white">
+                    Opening Hours
+                  </h2>
+                </div>
+                <Clock className="w-5 h-5 text-[#F5C928] shrink-0" aria-hidden="true" />
               </div>
 
-              <div className="space-y-5 text-[15px]">
-                <div>
-                  <p className="text-white font-medium">{SALON_INFO.hours.regularLabel}</p>
-                  <p className="font-mono-index text-lg text-[#F5C928] mt-0.5">
+              <div className="space-y-4">
+                <div className="space-y-1">
+                  <p className="text-xs text-[#F5C928] uppercase tracking-[0.14em]">
+                    {SALON_INFO.hours.regularLabel}
+                  </p>
+                  <p className="text-sm sm:text-base font-bold text-white tabular-nums">
                     {SALON_INFO.hours.regularTime}
                   </p>
                 </div>
-                <div>
-                  <p className="text-white font-medium">{SALON_INFO.hours.saturdayLabel}</p>
-                  <p className="font-mono-index text-lg text-[#F5C928] mt-0.5">
+
+                <div className="atelier-rule" />
+
+                <div className="space-y-1">
+                  <p className="text-xs text-[#F5C928] uppercase tracking-[0.14em]">
+                    {SALON_INFO.hours.saturdayLabel}
+                  </p>
+                  <p className="text-sm sm:text-base font-bold text-white tabular-nums">
                     {SALON_INFO.hours.saturdayTime}
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Card 3: Google Maps Directions */}
-            <div className="salon-glass rounded-2xl p-7 sm:p-9 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-              <div>
-                <p className="font-mono-index text-[11px] tracking-[0.22em] uppercase text-[#F5C928] mb-1">
-                  Find Us in Solapur
-                </p>
-                <h2 className="font-heading text-2xl font-semibold text-white mb-2">
-                  Google Maps Directions
-                </h2>
-                <p className="text-sm text-white/75 max-w-md leading-relaxed">
-                  {SALON_INFO.address}
-                </p>
+            {/* Module C: Exact Phone Console (heading strictly "Phone") */}
+            <div className="tech-pod-royal tech-chamfer p-7 space-y-6">
+              <div className="flex items-center justify-between gap-3 border-b border-[#F5C928]/35 pb-4">
+                <div>
+                  <p className="font-mono-index text-[11px] tracking-[0.22em] uppercase text-[#F5C928] mb-1">
+                    03 · Direct Line
+                  </p>
+                  <h2 className="font-heading text-xl font-bold text-white">
+                    Phone
+                  </h2>
+                </div>
+                <Phone className="w-5 h-5 text-[#F5C928] shrink-0" aria-hidden="true" />
               </div>
 
-              <SlantedButton
-                label="Open Directions"
-                icon={<ExternalLink className="w-4 h-4" strokeWidth={2.2} />}
-                size="md"
-                href={SALON_INFO.mapsUrl}
-                target="_blank"
-                showChevron
-              />
+              <div className="flex flex-col gap-3">
+                {SALON_INFO.phones.map((phone) => (
+                  <a
+                    key={phone.tel}
+                    href={`tel:${phone.tel}`}
+                    className="text-xl sm:text-2xl font-bold text-white hover:text-[#F5C928] transition-colors tabular-nums tracking-[0.1em]"
+                  >
+                    {phone.display}
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
 
-          {/* Right Sticky Column: Direct Concierge Inquiry (White card with gold border — NO form inputs) */}
+          {/* Right: Sticky White Direct Concierge Inquiry Card (NO form inputs) */}
           <div className="lg:col-span-5 lg:sticky lg:top-28">
-            <div className="bg-[#FFFFFF] text-[#05070B] rounded-2xl border-2 border-[#F5C928] p-8 sm:p-10 shadow-[0_28px_70px_rgba(0,0,0,0.48)]">
-              <p className="font-mono-index text-xs tracking-[0.24em] uppercase text-[#0B3B91] font-semibold mb-3">
-                MESSAGE OUR DESK
-              </p>
-              <h2 className="font-heading text-3xl font-semibold text-[#05070B] leading-tight mb-4">
-                Direct Concierge Inquiry
-              </h2>
-              <p className="text-[15px] text-[#05070B]/78 leading-[1.75] mb-8">
-                Message our desk on WhatsApp for service inquiries, chair availability, groom
-                packages, or group bookings.
+            <div className="tech-chamber-white tech-chamfer tech-brackets p-8 sm:p-11 space-y-7">
+              <div className="space-y-2.5">
+                <p className="font-mono-index text-[11px] tracking-[0.26em] uppercase text-[#0B3B91]">
+                  MESSAGE OUR DESK
+                </p>
+                <h2
+                  className="font-display font-bold text-luxury-ink uppercase tracking-[0.09em] leading-[1.1]"
+                  style={{ fontSize: 'clamp(1.75rem, 3vw, 2.45rem)' }}
+                >
+                  Direct Concierge Inquiry
+                </h2>
+              </div>
+
+              <div className="atelier-rule" />
+
+              <p className="text-sm text-[#05070B]/85 leading-relaxed">
+                Reach our salon desk directly on WhatsApp for appointment availability, styling
+                questions, groom packages, or pre-wedding shoot inquiries.
               </p>
 
-              <SlantedButton
-                label="WhatsApp"
-                icon={<MessageCircle className="w-4 h-4" strokeWidth={2.2} />}
-                size="lg"
-                href={primaryWaUrl}
-                target="_blank"
-                showChevron
-              />
+              <div className="pt-2">
+                <SlantedButton
+                  href={primaryWaUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  size="lg"
+                  label="WhatsApp"
+                  icon={<MessageCircle className="w-4 h-4" />}
+                  active
+                />
+              </div>
             </div>
           </div>
         </div>

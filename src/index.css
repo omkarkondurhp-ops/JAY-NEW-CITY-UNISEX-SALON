@@ -4,7 +4,7 @@
   --color-obsidian: #05070b;
   --color-royal: #0b3b91;
   --color-gold: #f5c928;
-  --color-gold-light: #fff3b0;
+  --color-gold-light: #ffdf5c;
   --color-gold-deep: #c99a14;
   --color-pure: #ffffff;
 
@@ -60,9 +60,94 @@
     color: #ffffff;
     overflow-x: hidden;
     min-height: 100vh;
-    font-weight: 500;
-    letter-spacing: 0.065em;
+    font-weight: 700;
+    letter-spacing: 0.09em;
   }
+
+  input::placeholder,
+  textarea::placeholder {
+    font-family: "Cinzel", Georgia, serif;
+    font-weight: 600;
+    letter-spacing: 0.085em;
+    opacity: 1;
+  }
+}
+
+/* Global Cinzel readability upgrade: larger sizes, fuller stroke width & wider presence everywhere */
+.text-\[10px\] {
+  font-size: 0.75rem;
+  line-height: 1.42;
+  font-weight: 700;
+  letter-spacing: 0.105em;
+  -webkit-text-stroke: 0.26px currentColor;
+}
+
+.text-\[11px\] {
+  font-size: 0.8125rem;
+  line-height: 1.46;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  -webkit-text-stroke: 0.28px currentColor;
+}
+
+.text-xs {
+  font-size: 0.844rem;
+  line-height: 1.5;
+  font-weight: 700;
+  letter-spacing: 0.095em;
+  -webkit-text-stroke: 0.28px currentColor;
+}
+
+.text-\[13px\] {
+  font-size: 0.906rem;
+  line-height: 1.52;
+  font-weight: 700;
+  letter-spacing: 0.092em;
+  -webkit-text-stroke: 0.3px currentColor;
+}
+
+.text-sm {
+  font-size: 0.969rem;
+  line-height: 1.58;
+  font-weight: 700;
+  letter-spacing: 0.092em;
+  -webkit-text-stroke: 0.32px currentColor;
+}
+
+.text-\[15px\] {
+  font-size: 1.031rem;
+  line-height: 1.6;
+  font-weight: 700;
+  letter-spacing: 0.092em;
+  -webkit-text-stroke: 0.34px currentColor;
+}
+
+.text-base {
+  font-size: 1.094rem;
+  line-height: 1.62;
+  font-weight: 700;
+  letter-spacing: 0.094em;
+  -webkit-text-stroke: 0.34px currentColor;
+}
+
+.text-lg {
+  font-size: 1.219rem;
+  line-height: 1.48;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  -webkit-text-stroke: 0.36px currentColor;
+}
+
+.font-medium {
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  -webkit-text-stroke: 0.28px currentColor;
+}
+
+.font-semibold {
+  font-weight: 700;
+  letter-spacing: 0.092em;
+  -webkit-text-stroke: 0.32px currentColor;
 }
 
 .font-display,
@@ -78,15 +163,14 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Override utility italic class globally so every element retains the crisp upright luxury serif look */
 .italic {
   font-style: normal !important;
 }
 
-/* Centerpiece display titles: fuller stroke width, wider luxury spacing, crisp clarity */
+/* Centerpiece display titles: fuller stroke width, wider luxury spacing */
 .font-display {
-  font-weight: 700;
-  letter-spacing: 0.115em;
+  font-weight: 800;
+  letter-spacing: 0.13em;
 }
 
 /* Pure rich Luxury Gold metallic foil only (zero white) */
@@ -96,28 +180,165 @@
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 2px 18px rgba(245, 201, 40, 0.34)) drop-shadow(0 1px 4px rgba(0, 0, 0, 0.55));
+  filter: drop-shadow(0 2px 20px rgba(245, 201, 40, 0.4)) drop-shadow(0 1px 4px rgba(0, 0, 0, 0.65));
 }
 
 .font-display.text-gold-foil {
-  -webkit-text-stroke: 0.5px rgba(245, 201, 40, 0.45);
+  -webkit-text-stroke: 0.65px rgba(245, 201, 40, 0.56);
 }
 
-/* Deep royal-gold highlighted luxury serif text for light white surfaces */
+/* Deep royal-gold highlighted luxury serif text for white surfaces */
 .text-luxury-ink {
-  background: linear-gradient(180deg, #0b3b91 0%, #05070b 82%);
+  background: linear-gradient(180deg, #0b3b91 0%, #05070b 84%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
-  -webkit-text-stroke: 0.3px rgba(5, 7, 11, 0.18);
+  -webkit-text-stroke: 0.42px rgba(5, 7, 11, 0.22);
 }
 
-/* Highlighted luxury gold specification underline */
+/* 2027 CHAMFERED HARDWARE PANELS (clip-path precision geometry) */
+.tech-chamfer {
+  clip-path: polygon(
+    18px 0%,
+    calc(100% - 18px) 0%,
+    100% 18px,
+    100% calc(100% - 18px),
+    calc(100% - 18px) 100%,
+    18px 100%,
+    0% calc(100% - 18px),
+    0% 18px
+  );
+}
+
+.tech-chamfer-sm {
+  clip-path: polygon(
+    10px 0%,
+    calc(100% - 10px) 0%,
+    100% 10px,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    10px 100%,
+    0% calc(100% - 10px),
+    0% 10px
+  );
+}
+
+.tech-pod {
+  position: relative;
+  background: linear-gradient(155deg, rgba(11, 59, 145, 0.32) 0%, rgba(5, 7, 11, 0.94) 56%, rgba(5, 7, 11, 0.99) 100%);
+  border: 1px solid rgba(245, 201, 40, 0.48);
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.68), 0 0 28px rgba(11, 59, 145, 0.16),
+    inset 0 1px 0 rgba(255, 223, 92, 0.32);
+}
+
+.tech-pod-royal {
+  position: relative;
+  background: linear-gradient(145deg, #0b3b91 0%, #072255 50%, #05070b 100%);
+  border: 1.5px solid #f5c928;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.72), 0 0 48px rgba(11, 59, 145, 0.38),
+    inset 0 1px 0 rgba(255, 223, 92, 0.46);
+}
+
+.tech-chamber-white {
+  position: relative;
+  background: #ffffff;
+  color: #05070b;
+  border: 2px solid #f5c928;
+  box-shadow: 0 36px 96px rgba(0, 0, 0, 0.62), 0 0 36px rgba(245, 201, 40, 0.14),
+    inset 0 1px 0 rgba(245, 201, 40, 0.52);
+}
+
+/* Precision corner brackets */
+.tech-brackets {
+  position: relative;
+}
+
+.tech-brackets::before,
+.tech-brackets::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.tech-brackets::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2.5px solid #f5c928;
+  border-left: 2.5px solid #f5c928;
+}
+
+.tech-brackets::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2.5px solid #f5c928;
+  border-right: 2.5px solid #f5c928;
+}
+
+/* 2027 Receding Perspective Horizon Grid */
+.tech-horizon-grid {
+  background-image:
+    linear-gradient(rgba(245, 201, 40, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11, 59, 145, 0.32) 1px, transparent 1px);
+  background-size: 64px 44px;
+  transform: perspective(560px) rotateX(68deg);
+  transform-origin: center top;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.3) 55%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.3) 55%, transparent 100%);
+}
+
+/* Fine spatial dot-matrix surface for dark sections */
+.tech-dot-matrix {
+  background-image: radial-gradient(rgba(245, 201, 40, 0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Ultra-subtle laser scan sweep line across hero sanctuary */
+@keyframes tech-scan {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.45;
+  }
+  85% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(340%);
+    opacity: 0;
+  }
+}
+
+.tech-scanline {
+  animation: tech-scan 5.6s cubic-bezier(0.35, 0, 0.65, 1) infinite;
+}
+
+/* Radar pulse ring for Location visual (non-spinning) */
+@keyframes tech-ping-wave {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.tech-ping-ring {
+  animation: tech-ping-wave 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Highlighted luxury specification underline */
 .luxury-spec-highlight {
   font-family: "Cinzel", Georgia, serif;
-  font-weight: 600;
-  letter-spacing: 0.14em;
+  font-weight: 700;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   position: relative;
   display: inline-block;
@@ -127,9 +348,48 @@
   content: "";
   display: block;
   width: 100%;
-  height: 1.5px;
-  margin-top: 4px;
+  height: 2px;
+  margin-top: 5px;
   background: linear-gradient(90deg, #f5c928 0%, #0b3b91 100%);
+}
+
+/* Architectural double hairline divider */
+.atelier-rule {
+  height: 4px;
+  border-top: 1px solid rgba(245, 201, 40, 0.62);
+  border-bottom: 1px solid rgba(11, 59, 145, 0.45);
+}
+
+/* Bespoke underline-only form field */
+.atelier-input {
+  color-scheme: light;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid rgba(5, 7, 11, 0.28);
+  border-radius: 0;
+  padding: 0.78rem 0.25rem;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  -webkit-text-stroke: 0.22px currentColor;
+  color: #05070b;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.atelier-input option {
+  background-color: #ffffff;
+  color: #05070b;
+}
+
+.atelier-input::placeholder {
+  color: rgba(5, 7, 11, 0.56);
+}
+
+.atelier-input:focus {
+  outline: none;
+  border-bottom-color: #0b3b91;
+  background: linear-gradient(180deg, transparent 86%, rgba(245, 201, 40, 0.24) 100%);
 }
 
 /* Smooth diagonal gold light sheen for owner portrait frame */
@@ -139,7 +399,7 @@
     opacity: 0;
   }
   20% {
-    opacity: 0.55;
+    opacity: 0.58;
   }
   65% {
     opacity: 0.35;
@@ -158,130 +418,271 @@
   animation: portrait-sheen 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Ambient royal-gold glass surface for dark sections */
-.salon-glass {
-  background: linear-gradient(160deg, rgba(11, 59, 145, 0.14) 0%, rgba(5, 7, 11, 0.88) 60%);
-  border: 1px solid rgba(245, 201, 40, 0.28);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-}
-
-.salon-glass-strong {
-  background: linear-gradient(155deg, rgba(11, 59, 145, 0.24) 0%, rgba(5, 7, 11, 0.94) 55%);
-  border: 1.5px solid rgba(245, 201, 40, 0.55);
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.58), 0 0 40px rgba(11, 59, 145, 0.18);
-}
-
-/* Signature slanted parallelogram button */
-.btn-slant {
+/* 2027 Unique Spatial Button — Interlocking Hex Medallion + Arrowhead Blade Wing */
+.btn-razor {
+  --crest-size: 46px;
+  --wing-h: 42px;
+  --tip-cut: 13px;
+  --notch-in: 8px;
   position: relative;
   display: inline-flex;
-  align-items: stretch;
-  transform: skewX(-20deg);
-  border-radius: 7px;
-  border: 1.5px solid #f5c928;
-  overflow: hidden;
+  align-items: center;
+  background: transparent;
+  border: 0;
+  padding: 0;
   cursor: pointer;
-  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 200ms ease;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
   white-space: nowrap;
   flex-shrink: 0;
   text-decoration: none;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.btn-slant:hover {
-  transform: skewX(-20deg) translateY(-1.5px);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48), 0 0 18px rgba(245, 201, 40, 0.3);
+.btn-razor:hover {
+  transform: translateY(-2px);
 }
 
-.btn-slant:active {
-  transform: skewX(-20deg) translateY(0px) scale(0.985);
+.btn-razor:active {
+  transform: translateY(0px) scale(0.97);
 }
 
-.btn-slant:focus-visible {
+.btn-razor:focus-visible {
   outline: 2px solid #ffffff;
-  outline-offset: 3px;
+  outline-offset: 4px;
 }
 
-.btn-slant-active {
-  box-shadow: 0 0 22px rgba(245, 201, 40, 0.48), 0 10px 26px rgba(11, 59, 145, 0.45);
+/* Left floating hexagonal crest medallion */
+.btn-razor-crest {
+  position: relative;
+  z-index: 3;
+  width: var(--crest-size);
+  height: var(--crest-size);
+  flex-shrink: 0;
+  padding: 1.5px;
+  background: linear-gradient(135deg, #ffdf5c 0%, #f5c928 50%, #c99a14 100%);
+  clip-path: polygon(50% 0%, 96% 25%, 96% 75%, 50% 100%, 4% 75%, 4% 25%);
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.52));
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 240ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.btn-slant-icon-wing {
-  background-color: #f5c928;
-  color: #05070b;
+.btn-razor:hover .btn-razor-crest,
+.btn-razor-active .btn-razor-crest {
+  filter: drop-shadow(0 0 12px rgba(245, 201, 40, 0.65))
+    drop-shadow(0 6px 12px rgba(0, 0, 0, 0.5));
+}
+
+.btn-razor:hover .btn-razor-crest {
+  transform: scale(1.09);
+}
+
+.btn-razor-crest-core {
+  width: 100%;
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 0.8rem;
-  border-right: 1px solid #ffffff;
-  flex-shrink: 0;
-  transition: background-color 200ms ease;
+  background: linear-gradient(160deg, #0b3b91 0%, #05070b 100%);
+  color: #f5c928;
+  clip-path: polygon(50% 0%, 96% 25%, 96% 75%, 50% 100%, 4% 75%, 4% 25%);
+  transition: background 240ms ease, color 240ms ease;
 }
 
-.btn-slant-label-wing {
-  background-color: #05070b;
-  color: #ffffff;
+.btn-razor:hover .btn-razor-crest-core,
+.btn-razor-active .btn-razor-crest-core {
+  background: linear-gradient(145deg, #ffdf5c 0%, #f5c928 52%, #c99a14 100%);
+  color: #05070b;
+}
+
+.btn-razor-icon-inner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-razor:hover .btn-razor-icon-inner {
+  transform: scale(1.08);
+}
+
+/* Magnetic gold energy bridge linking hex medallion to arrowhead blade */
+.btn-razor-link {
+  position: relative;
+  z-index: 2;
+  width: 12px;
+  height: 2px;
+  margin-left: -4px;
+  margin-right: -6px;
+  flex-shrink: 0;
+  background: linear-gradient(90deg, #f5c928 0%, #ffffff 50%, #f5c928 100%);
+  opacity: 0.78;
+  transition: opacity 220ms ease, box-shadow 220ms ease;
+}
+
+.btn-razor:hover .btn-razor-link,
+.btn-razor-active .btn-razor-link {
+  opacity: 1;
+  box-shadow: 0 0 10px rgba(245, 201, 40, 0.9);
+}
+
+/* Right sculpted arrowhead blade wing (inward notch mirrors hex right point!) */
+.btn-razor-wing {
+  position: relative;
+  z-index: 1;
+  height: var(--wing-h);
+  display: flex;
+  align-items: stretch;
+  padding: 1.5px;
+  background: linear-gradient(135deg, #ffdf5c 0%, #f5c928 48%, #c99a14 100%);
+  clip-path: polygon(
+    0% 0%,
+    calc(100% - var(--tip-cut)) 0%,
+    100% 50%,
+    calc(100% - var(--tip-cut)) 100%,
+    0% 100%,
+    var(--notch-in) 50%
+  );
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.46));
+  transition: filter 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-razor:hover .btn-razor-wing,
+.btn-razor-active .btn-razor-wing {
+  filter: drop-shadow(0 8px 18px rgba(11, 59, 145, 0.52))
+    drop-shadow(0 0 12px rgba(245, 201, 40, 0.42));
+}
+
+.btn-razor-wing-inner {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  padding: 0 1.25rem;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(180deg, #0a0f1a 0%, #05070b 100%);
+  color: #ffffff;
   font-family: "Cinzel", Georgia, serif;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  transition: background-color 200ms ease, color 200ms ease;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  clip-path: polygon(
+    0% 0%,
+    calc(100% - var(--tip-cut) + 0.5px) 0%,
+    100% 50%,
+    calc(100% - var(--tip-cut) + 0.5px) 100%,
+    0% 100%,
+    calc(var(--notch-in) + 0.5px) 50%
+  );
 }
 
-.btn-slant:hover .btn-slant-label-wing {
-  background-color: #0b3b91;
+/* Liquid Royal-Blue energy curtain fill sweeping left-to-right */
+.btn-razor-wing-inner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, #0b3b91 0%, #072255 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 0;
 }
 
-.btn-slant-active .btn-slant-label-wing {
-  background-color: #0b3b91;
+.btn-razor:hover .btn-razor-wing-inner::before,
+.btn-razor-active .btn-razor-wing-inner::before {
+  transform: scaleX(1);
 }
 
-.btn-slant-unskew {
+/* Diagonal specular gold razor-gleam sweep on hover */
+.btn-razor-wing-inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 42%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 223, 92, 0.42) 50%,
+    transparent 100%
+  );
+  transform: translateX(-180%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.btn-razor:hover .btn-razor-wing-inner::after {
+  transform: translateX(360%);
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-razor-label-text {
+  position: relative;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  transform: skewX(20deg);
+  gap: 0.45rem;
 }
 
-.btn-slant-sm .btn-slant-icon-wing {
-  padding: 0 0.58rem;
+.btn-razor-pip {
+  position: relative;
+  z-index: 2;
+  width: 5px;
+  height: 5px;
+  background-color: #f5c928;
+  transform: rotate(45deg);
+  flex-shrink: 0;
+  box-shadow: 0 0 8px rgba(245, 201, 40, 0.9);
 }
 
-.btn-slant-sm .btn-slant-label-wing {
-  padding: 0 0.92rem;
-  font-size: 0.8rem;
+/* Sizes */
+.btn-razor-sm {
+  --crest-size: 36px;
+  --wing-h: 34px;
+  --tip-cut: 10px;
+  --notch-in: 6px;
 }
 
-.btn-slant-sm {
-  height: 38px;
+.btn-razor-sm .btn-razor-wing-inner {
+  padding-left: 0.85rem;
+  padding-right: 1.05rem;
+  font-size: 0.77rem;
+  letter-spacing: 0.095em;
+  -webkit-text-stroke: 0.24px currentColor;
 }
 
-.btn-slant-md {
-  height: 46px;
+.btn-razor-sm .btn-razor-link {
+  width: 8px;
+  margin-left: -3px;
+  margin-right: -4px;
 }
 
-.btn-slant-md .btn-slant-label-wing {
-  font-size: 0.9rem;
+.btn-razor-md {
+  --crest-size: 48px;
+  --wing-h: 44px;
+  --tip-cut: 13px;
+  --notch-in: 8px;
 }
 
-.btn-slant-lg {
-  height: 52px;
+.btn-razor-md .btn-razor-wing-inner {
+  padding-left: 1.4rem;
+  padding-right: 1.7rem;
+  font-size: 0.88rem;
+  letter-spacing: 0.11em;
+  -webkit-text-stroke: 0.28px currentColor;
 }
 
-.btn-slant-lg .btn-slant-icon-wing {
-  padding: 0 1rem;
+.btn-razor-lg {
+  --crest-size: 56px;
+  --wing-h: 50px;
+  --tip-cut: 16px;
+  --notch-in: 10px;
 }
 
-.btn-slant-lg .btn-slant-label-wing {
-  padding: 0 1.65rem;
-  font-size: 0.98rem;
+.btn-razor-lg .btn-razor-wing-inner {
+  padding-left: 1.75rem;
+  padding-right: 2.2rem;
+  font-size: 0.96rem;
+  letter-spacing: 0.12em;
+  -webkit-text-stroke: 0.3px currentColor;
 }
 
 /* Infinite marquee ticker */
@@ -297,21 +698,21 @@
 .animate-salon-marquee {
   display: flex;
   width: max-content;
-  animation: salon-marquee 38s linear infinite;
+  animation: salon-marquee 36s linear infinite;
 }
 
 .animate-salon-marquee:hover {
   animation-play-state: paused;
 }
 
-/* Rising ambient golden motes in hero */
+/* Rising ambient golden motes */
 @keyframes mote-rise {
   0% {
     transform: translate3d(0, 0, 0) scale(0.8);
     opacity: 0;
   }
   15% {
-    opacity: 0.72;
+    opacity: 0.75;
   }
   85% {
     opacity: 0.45;
@@ -362,7 +763,6 @@
   animation: logo-shimmer 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Hide scrollbars cleanly for mobile nav strip */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -377,8 +777,13 @@
   .hero-aura,
   .logo-shimmer-sweep,
   .portrait-sheen-sweep,
-  .portrait-sheen-hover {
+  .portrait-sheen-hover,
+  .tech-scanline,
+  .tech-ping-ring {
     animation: none !important;
+  }
+  .btn-razor-wing-inner::after {
+    display: none;
   }
   html {
     scroll-behavior: auto;

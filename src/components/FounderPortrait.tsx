@@ -24,7 +24,7 @@ export const FounderPortrait: React.FC<FounderPortraitProps> = ({
   if (src && !imgFailed) {
     return (
       <div
-        className={`relative overflow-hidden rounded-xl border border-[#F5C928]/70 shadow-[0_24px_55px_rgba(5,7,11,0.22)] ${className}`}
+        className={`relative overflow-hidden rounded-[2px] border-[1.5px] border-[#F5C928] bg-[#05070B] shadow-[0_24px_55px_rgba(5,7,11,0.28)] ${className}`}
       >
         <img
           src={src}

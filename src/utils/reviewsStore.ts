@@ -15,8 +15,13 @@ export interface NewReviewInput {
   rating: number;
   quote: string;
   publicAuthorized: boolean;
-  /** Used strictly for submission validation — NEVER persisted to public testimonial storage or rendered publicly. */
+  /** Stored securely in DB mobile_number column when submitted — NEVER fetched or rendered publicly. */
   privateMobile: string;
+}
+
+export interface SubmitReviewResult {
+  review: PublicSalonReview;
+  syncedToSupabase: boolean;
 }
 
 const PUBLIC_REVIEWS_KEY = 'jay_new_city_public_testimonials_v1';
@@ -51,7 +56,6 @@ function readLocalPublicReviews(): PublicSalonReview[] {
 
 function writeLocalPublicReviews(items: PublicSalonReview[]): void {
   try {
-    // Strip any unexpected fields to guarantee private mobile numbers are never stored publicly
     const sanitized: PublicSalonReview[] = items.map((r) => ({
       id: r.id,
       guestName: r.guestName,
@@ -67,47 +71,37 @@ function writeLocalPublicReviews(items: PublicSalonReview[]): void {
 }
 
 export async function loadPublicReviews(): Promise<PublicSalonReview[]> {
-  const local = readLocalPublicReviews();
-
   if (isSupabaseConfigured && supabase) {
-    try {
-      const { data, error } = await supabase
-        .from('salon_reviews')
-        .select('id, guest_name, service_visited, rating, quote, created_at')
-        .eq('public_authorized', true)
-        .order('created_at', { ascending: false });
+    // Intentionally select only public columns (never mobile_number).
+    const { data, error } = await supabase
+      .from('reviews')
+      .select('id, customer_name, service_visited, rating, review_text, created_at')
+      .order('created_at', { ascending: false });
 
-      if (!error && Array.isArray(data)) {
-        const remote: PublicSalonReview[] = data.map((row) => ({
-          id: String(row.id),
-          guestName: String(row.guest_name),
-          serviceVisited: String(row.service_visited || 'Salon Service'),
-          rating: Math.min(5, Math.max(1, Number(row.rating) || 5)),
-          quote: String(row.quote),
-          createdAt: String(row.created_at || new Date().toISOString()),
-        }));
+    if (!error && Array.isArray(data)) {
+      return data.map((row) => ({
+        id: String(row.id),
+        guestName: String(row.customer_name),
+        serviceVisited: String(row.service_visited || 'Salon Service'),
+        rating: Math.min(5, Math.max(1, Number(row.rating) || 5)),
+        quote: String(row.review_text),
+        createdAt: String(row.created_at || new Date().toISOString()),
+      }));
+    }
 
-        // Merge without duplicating IDs, newest first
-        const map = new Map<string, PublicSalonReview>();
-        for (const r of [...remote, ...local]) {
-          if (!map.has(r.id)) map.set(r.id, r);
-        }
-        const merged = Array.from(map.values()).sort(
-          (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-        );
-        return merged;
-      }
-    } catch {
-      // Safe fallback to localStorage
+    if (error) {
+      console.error('Supabase reviews read error:', error.message);
     }
   }
 
-  return local.sort(
+  return readLocalPublicReviews().sort(
     (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
   );
 }
 
-export async function submitPublicReview(input: NewReviewInput): Promise<PublicSalonReview> {
+export async function submitPublicReview(
+  input: NewReviewInput
+): Promise<SubmitReviewResult> {
   const nowIso = new Date().toISOString();
   const fallbackId = `rev-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 
@@ -120,39 +114,26 @@ export async function submitPublicReview(input: NewReviewInput): Promise<PublicS
     createdAt: nowIso,
   };
 
-  // Persist immediately to local public testimonials list (excluding privateMobile)
-  const existing = readLocalPublicReviews();
-  writeLocalPublicReviews([publicRecord, ...existing]);
-
-  // Optionally sync with Supabase if configured
   if (isSupabaseConfigured && supabase) {
-    try {
-      const { data, error } = await supabase
-        .from('salon_reviews')
-        .insert({
-          guest_name: publicRecord.guestName,
-          service_visited: publicRecord.serviceVisited,
-          rating: publicRecord.rating,
-          quote: publicRecord.quote,
-          public_authorized: true,
-        })
-        .select('id, created_at')
-        .single();
+    // Matches live public.reviews schema: customer_name, mobile_number, service_visited, rating, review_text
+    const { error } = await supabase.from('reviews').insert({
+      customer_name: publicRecord.guestName,
+      mobile_number: input.privateMobile.trim(),
+      service_visited: publicRecord.serviceVisited,
+      rating: publicRecord.rating,
+      review_text: publicRecord.quote,
+    });
 
-      if (!error && data?.id) {
-        const synced: PublicSalonReview = {
-          ...publicRecord,
-          id: String(data.id),
-          createdAt: String(data.created_at || nowIso),
-        };
-        const refreshed = [synced, ...existing.filter((r) => r.id !== fallbackId)];
-        writeLocalPublicReviews(refreshed);
-        return synced;
-      }
-    } catch {
-      // Local record already persisted safely
+    if (error) {
+      console.error('Supabase reviews insert error:', error.message);
+      throw new Error(error.message || 'Could not save review to database.');
     }
+
+    return { review: publicRecord, syncedToSupabase: true };
   }
 
-  return publicRecord;
+  // Fallback ONLY when Supabase env vars are not configured.
+  const existing = readLocalPublicReviews();
+  writeLocalPublicReviews([publicRecord, ...existing]);
+  return { review: publicRecord, syncedToSupabase: false };
 }

@@ -1,9 +1,13 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import {
+  ArrowUpRight,
   CalendarCheck,
   Camera,
   Crown,
   Droplets,
+  LayoutGrid,
+  List,
   MessageCircle,
   Palette,
   Scissors,
@@ -27,19 +31,19 @@ interface ServicesPageProps {
 function getCategoryIcon(key: ServiceCategory['iconKey'], className = 'w-5 h-5') {
   switch (key) {
     case 'scissors':
-      return <Scissors className={className} strokeWidth={1.8} aria-hidden="true" />;
+      return <Scissors className={className} strokeWidth={1.9} aria-hidden="true" />;
     case 'razor':
-      return <Sparkles className={className} strokeWidth={1.8} aria-hidden="true" />;
+      return <Sparkles className={className} strokeWidth={1.9} aria-hidden="true" />;
     case 'palette':
-      return <Palette className={className} strokeWidth={1.8} aria-hidden="true" />;
+      return <Palette className={className} strokeWidth={1.9} aria-hidden="true" />;
     case 'sparkles':
-      return <Sparkles className={className} strokeWidth={1.8} aria-hidden="true" />;
+      return <Sparkles className={className} strokeWidth={1.9} aria-hidden="true" />;
     case 'droplets':
-      return <Droplets className={className} strokeWidth={1.8} aria-hidden="true" />;
+      return <Droplets className={className} strokeWidth={1.9} aria-hidden="true" />;
     case 'crown':
-      return <Crown className={className} strokeWidth={1.8} aria-hidden="true" />;
+      return <Crown className={className} strokeWidth={1.9} aria-hidden="true" />;
     case 'wind':
-      return <Wind className={className} strokeWidth={1.8} aria-hidden="true" />;
+      return <Wind className={className} strokeWidth={1.9} aria-hidden="true" />;
   }
 }
 
@@ -47,116 +51,286 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
   onNavigate,
   onPreselectService,
 }) => {
-  const scrollToSection = (elementId: string) => {
-    const el = document.getElementById(elementId);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
+  const [selectedCatId, setSelectedCatId] = useState<string>(SERVICE_CATEGORIES[0].id);
+  const [viewMode, setViewMode] = useState<'focus' | 'all'>('focus');
+
+  const activeCategory =
+    SERVICE_CATEGORIES.find((cat) => cat.id === selectedCatId) || SERVICE_CATEGORIES[0];
 
   const preWeddingWhatsappUrl = buildWhatsAppUrl(
     `Hello ${SALON_INFO.name}, I would like to inquire about Pre-Wedding Shoot grooming and availability.`
   );
 
+  const jumpToPreWedding = () => {
+    const el = document.getElementById('pre-wedding-highlight');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+
+  const handleBookService = (categoryId: string, serviceName: string) => {
+    if (onPreselectService) {
+      onPreselectService(categoryId, serviceName);
+    } else {
+      onNavigate('booking');
+    }
+  };
+
   return (
-    <div className="bg-[#05070B] text-white pb-20 lg:pb-28">
-      {/* Typographic Page Header (completely image-free, zero prices) */}
-      <section className="relative pt-14 pb-14 lg:pt-20 lg:pb-16 overflow-hidden">
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(ellipse 68% 60% at 50% 0%, rgba(11,59,145,0.28) 0%, transparent 72%)',
-          }}
-        />
-        <div className="relative max-w-[1040px] mx-auto px-6 text-center">
-          <p className="font-mono-index text-xs tracking-[0.26em] uppercase text-[#F5C928] mb-4">
-            Complete Service Menu · 7 Categories
-          </p>
-          <h1
-            className="font-display font-bold text-gold-foil uppercase tracking-[0.11em] leading-[1.08] mb-5 text-balance"
-            style={{ fontSize: 'clamp(2.5rem, 5.2vw, 4.3rem)' }}
-          >
-            Our Services
-          </h1>
-          <p className="font-editorial italic text-lg sm:text-xl text-white/85 max-w-2xl mx-auto leading-relaxed">
-            Sixty-two dedicated beauty, grooming, hair care, skin care, and celebratory rituals —
-            consult our desk for personalised guidance and scheduling.
-          </p>
+    <div className="bg-[#05070B] text-white">
+      {/* 2027 Interactive Service Console Header (zero images, zero prices) */}
+      <section className="max-w-[1400px] mx-auto px-4 sm:px-8 pt-10 pb-8">
+        <div className="tech-pod tech-chamfer p-8 sm:p-12 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+          <div>
+            <p className="font-mono-index text-xs tracking-[0.26em] uppercase text-[#F5C928] mb-3">
+              Interactive Menu Console · 7 Categories · 62 Services
+            </p>
+            <h1
+              className="font-display font-bold text-gold-foil uppercase tracking-[0.11em] leading-[1.06] text-balance"
+              style={{ fontSize: 'clamp(2.5rem, 5.2vw, 4.3rem)' }}
+            >
+              Our Services
+            </h1>
+          </div>
+
+          {/* Interactive View Switcher (Focus Console vs Complete 62-Service Catalog) */}
+          <div className="flex items-center gap-2 shrink-0 self-start lg:self-end">
+            <button
+              type="button"
+              onClick={() => setViewMode('focus')}
+              className={`inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold border cursor-pointer transition-colors tech-chamfer-sm ${
+                viewMode === 'focus'
+                  ? 'bg-[#0B3B91] text-[#F5C928] border-[#F5C928]'
+                  : 'bg-[#05070B] text-white/75 border-[#F5C928]/30 hover:border-[#F5C928]'
+              }`}
+            >
+              <LayoutGrid className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Focus Console</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode('all')}
+              className={`inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold border cursor-pointer transition-colors tech-chamfer-sm ${
+                viewMode === 'all'
+                  ? 'bg-[#0B3B91] text-[#F5C928] border-[#F5C928]'
+                  : 'bg-[#05070B] text-white/75 border-[#F5C928]/30 hover:border-[#F5C928]'
+              }`}
+            >
+              <List className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>All 62 Services</span>
+            </button>
+          </div>
         </div>
       </section>
 
-      {/* Balanced 2×4 Quick-Jump Grid (7 Categories + 8th Pre-Wedding Shoot card) */}
-      <section className="max-w-[1280px] mx-auto px-6 lg:px-10 mb-16">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {SERVICE_CATEGORIES.map((category) => (
-            <button
-              key={category.id}
-              type="button"
-              onClick={() => scrollToSection(`cat-${category.id}`)}
-              className="group text-left salon-glass rounded-xl p-5 hover:border-[#F5C928] transition-all duration-200 cursor-pointer flex flex-col justify-between min-h-[126px]"
-            >
-              <div className="flex items-center justify-between gap-3 mb-4">
-                <span className="w-10 h-10 rounded-lg bg-[#05070B] border border-[#F5C928]/60 flex items-center justify-center text-[#F5C928] group-hover:bg-[#0B3B91] transition-colors">
-                  {getCategoryIcon(category.iconKey)}
-                </span>
-                <span className="font-mono-index text-xs text-white/55">
-                  {category.index} · {category.services.length}
-                </span>
-              </div>
-              <div>
-                <h2 className="font-heading text-base font-semibold text-white group-hover:text-[#F5C928] transition-colors leading-snug">
+      {/* Balanced 2×4 Precision Selector Deck (7 Categories + 8th Pre-Wedding Shoot) */}
+      <section className="max-w-[1400px] mx-auto px-4 sm:px-8 pb-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {SERVICE_CATEGORIES.map((category) => {
+            const isSelected = viewMode === 'focus' && category.id === selectedCatId;
+            return (
+              <button
+                key={category.id}
+                type="button"
+                onClick={() => {
+                  setSelectedCatId(category.id);
+                  setViewMode('focus');
+                }}
+                className={`group text-left p-5 transition-all duration-200 cursor-pointer flex flex-col justify-between min-h-[122px] border tech-chamfer-sm ${
+                  isSelected
+                    ? 'tech-pod-royal text-white'
+                    : 'tech-pod hover:border-[#F5C928] hover:bg-[#0B3B91]/25'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-3 mb-4">
+                  <span className="text-[#F5C928]">{getCategoryIcon(category.iconKey)}</span>
+                  <span className="font-mono-index text-xs text-white/70">
+                    {category.index} · {category.services.length}
+                  </span>
+                </div>
+                <h2
+                  className={`font-heading text-sm font-bold leading-snug ${
+                    isSelected ? 'text-[#F5C928]' : 'text-white group-hover:text-[#F5C928]'
+                  }`}
+                >
                   {category.name}
                 </h2>
-              </div>
-            </button>
-          ))}
+              </button>
+            );
+          })}
 
-          {/* 8th highlighted gold-framed quick-jump card */}
+          {/* 8th Featured Royal & Gold Tile */}
           <button
             type="button"
-            onClick={() => scrollToSection('pre-wedding-highlight')}
-            className="group text-left rounded-xl p-5 border-[1.5px] border-[#F5C928] bg-gradient-to-br from-[#0B3B91]/45 via-[#05070B] to-[#05070B] hover:shadow-[0_0_28px_rgba(245,201,40,0.28)] transition-all duration-200 cursor-pointer flex flex-col justify-between min-h-[126px]"
+            onClick={jumpToPreWedding}
+            className="group text-left p-5 tech-pod-royal tech-chamfer-sm cursor-pointer flex flex-col justify-between min-h-[122px] hover:shadow-[0_0_28px_rgba(245,201,40,0.34)] transition-shadow"
           >
             <div className="flex items-center justify-between gap-3 mb-4">
-              <span className="w-10 h-10 rounded-lg bg-[#F5C928] text-[#05070B] flex items-center justify-center">
-                <Camera className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
+              <span className="w-9 h-9 bg-[#F5C928] text-[#05070B] flex items-center justify-center">
+                <Camera className="w-4.5 h-4.5" strokeWidth={2.2} aria-hidden="true" />
               </span>
-              <span className="font-mono-index text-[11px] uppercase tracking-[0.18em] text-[#F5C928]">
+              <span className="font-mono-index text-[10px] tracking-[0.2em] uppercase text-[#F5C928]">
                 Featured
               </span>
             </div>
-            <div>
-              <h2 className="font-heading text-base font-semibold text-[#F5C928] leading-snug">
-                Pre-Wedding Shoot Also Available
-              </h2>
-            </div>
+            <h2 className="font-heading text-sm font-bold text-[#F5C928] leading-snug">
+              Pre-Wedding Shoot Also Available
+            </h2>
           </button>
         </div>
       </section>
 
-      {/* Dedicated full-width gold-bordered Pre-Wedding Shoot Highlight Section */}
-      <section
-        id="pre-wedding-highlight"
-        className="max-w-[1280px] mx-auto px-6 lg:px-10 mb-20 scroll-mt-28"
-      >
-        <div className="rounded-2xl border-[1.5px] border-[#F5C928] bg-gradient-to-r from-[#0B3B91]/35 via-[#05070B] to-[#0B3B91]/25 p-8 sm:p-12 shadow-[0_28px_70px_rgba(0,0,0,0.55)]">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-            <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2.5 text-[#F5C928] mb-3">
-                <Camera className="w-5 h-5" aria-hidden="true" />
-                <span className="font-mono-index text-xs tracking-[0.24em] uppercase">
-                  Celebration Suite
-                </span>
+      {/* Main Dynamic Service Display Bay */}
+      <section className="max-w-[1400px] mx-auto px-4 sm:px-8 pb-12">
+        {viewMode === 'focus' ? (
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeCategory.id}
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
+              className={`tech-chamfer p-7 sm:p-11 lg:p-12 ${
+                activeCategory.featuredDark ? 'tech-pod-royal' : 'tech-pod'
+              }`}
+            >
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                {/* Left Info Readout */}
+                <div className="lg:col-span-4 lg:pr-8 lg:border-r lg:border-[#F5C928]/30">
+                  <div className="flex items-center gap-4 mb-5">
+                    <span className="font-display text-6xl font-bold text-gold-foil leading-none">
+                      {activeCategory.index}
+                    </span>
+                    <div className="w-12 h-12 bg-[#F5C928] text-[#05070B] tech-chamfer-sm flex items-center justify-center">
+                      {getCategoryIcon(activeCategory.iconKey)}
+                    </div>
+                  </div>
+                  <p className="font-mono-index text-[11px] tracking-[0.22em] uppercase text-[#F5C928] mb-2">
+                    {activeCategory.featuredDark ? 'Featured Dark Suite' : 'Active Category'} ·{' '}
+                    {activeCategory.services.length} Services
+                  </p>
+                  <h2 className="font-heading text-2xl sm:text-3xl font-bold text-white mb-4">
+                    {activeCategory.name}
+                  </h2>
+                  <p className="text-sm text-white/80 leading-[1.85] mb-7">
+                    {activeCategory.description}
+                  </p>
+                  <SlantedButton
+                    label="Book Category"
+                    icon={<CalendarCheck className="w-4 h-4" strokeWidth={2.2} />}
+                    size="md"
+                    showChevron
+                    onClick={() =>
+                      handleBookService(activeCategory.id, activeCategory.services[0])
+                    }
+                  />
+                </div>
+
+                {/* Right Chamfered Interactive Service Tiles (click to book) */}
+                <div className="lg:col-span-8">
+                  <p className="font-mono-index text-[11px] tracking-[0.2em] uppercase text-white/60 mb-4">
+                    Select any service to reserve on WhatsApp
+                  </p>
+                  <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    {activeCategory.services.map((serviceName, idx) => {
+                      const num = String(idx + 1).padStart(2, '0');
+                      return (
+                        <li key={serviceName}>
+                          <button
+                            type="button"
+                            onClick={() => handleBookService(activeCategory.id, serviceName)}
+                            className="group w-full h-full text-left p-4 bg-[#05070B]/80 border border-[#F5C928]/28 hover:border-[#F5C928] hover:bg-[#0B3B91]/40 tech-chamfer-sm transition-all duration-200 cursor-pointer flex flex-col justify-between gap-3"
+                          >
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="font-mono-index text-xs font-bold text-[#F5C928]">
+                                {num}
+                              </span>
+                              <ArrowUpRight
+                                className="w-3.5 h-3.5 text-[#F5C928]/45 group-hover:text-[#F5C928] transition-colors"
+                                aria-hidden="true"
+                              />
+                            </div>
+                            <span className="text-sm font-semibold text-white group-hover:text-[#F5C928] leading-snug">
+                              {serviceName}
+                            </span>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </div>
               </div>
-              <h2 className="font-heading text-2xl sm:text-4xl font-semibold text-white mb-4 text-balance">
-                Pre-Wedding Shoot Also Available
-              </h2>
-              <p className="text-white/82 text-[15px] sm:text-base leading-[1.75]">
-                Preparing for your pre-wedding portraits or engagement film? Our salon offers
-                coordinated grooming, hair setting, beard contouring, skin care prep, and styling
-                sessions designed to keep you camera-ready for every frame.
-              </p>
+            </motion.div>
+          </AnimatePresence>
+        ) : (
+          /* All 62 Services Mode */
+          <div className="space-y-6">
+            {SERVICE_CATEGORIES.map((category) => (
+              <div
+                key={category.id}
+                className={`tech-chamfer p-7 sm:p-10 ${
+                  category.featuredDark ? 'tech-pod-royal' : 'tech-pod'
+                }`}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b border-[#F5C928]/30">
+                  <div className="flex items-center gap-4">
+                    <span className="font-display text-4xl font-bold text-gold-foil leading-none">
+                      {category.index}
+                    </span>
+                    <div>
+                      <h2 className="font-heading text-xl sm:text-2xl font-bold text-white">
+                        {category.name}
+                      </h2>
+                      <p className="font-mono-index text-[11px] text-[#F5C928]">
+                        {category.services.length} Services
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-0">
+                  {category.services.map((serviceName, idx) => (
+                    <li
+                      key={serviceName}
+                      className="flex items-baseline gap-3.5 py-3.5 border-b border-[#F5C928]/18"
+                    >
+                      <span className="font-mono-index text-xs font-bold text-[#F5C928] shrink-0">
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => handleBookService(category.id, serviceName)}
+                        className="text-left text-sm font-semibold text-white/95 hover:text-[#F5C928] cursor-pointer leading-snug"
+                      >
+                        {serviceName}
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* Dedicated Illuminated Pre-Wedding Shoot Spotlight Console */}
+      <section id="pre-wedding-highlight" className="max-w-[1400px] mx-auto px-4 sm:px-8 pb-12">
+        <div className="tech-pod-royal tech-chamfer p-8 sm:p-12">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div className="flex flex-col sm:flex-row items-start gap-6 max-w-3xl">
+              <div className="w-16 h-16 bg-[#F5C928] text-[#05070B] tech-chamfer-sm flex items-center justify-center shrink-0">
+                <Camera className="w-7 h-7" strokeWidth={2} aria-hidden="true" />
+              </div>
+              <div>
+                <p className="font-mono-index text-xs tracking-[0.24em] uppercase text-[#F5C928] mb-2">
+                  Celebration Suite
+                </p>
+                <h2 className="font-heading text-2xl sm:text-4xl font-bold text-white mb-3">
+                  Pre-Wedding Shoot Also Available
+                </h2>
+                <p className="text-sm sm:text-[15px] text-white/85 leading-[1.8]">
+                  Preparing for your pre-wedding portraits or engagement film? Our salon offers
+                  coordinated grooming, hair setting, beard contouring, skin care prep, and styling
+                  sessions designed to keep you camera-ready for every frame.
+                </p>
+              </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-4 shrink-0">
@@ -165,13 +339,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                 icon={<CalendarCheck className="w-4 h-4" strokeWidth={2.2} />}
                 size="md"
                 showChevron
-                onClick={() => {
-                  if (onPreselectService) {
-                    onPreselectService('groom-packages', 'Pre-Wedding Groom Package');
-                  } else {
-                    onNavigate('booking');
-                  }
-                }}
+                onClick={() => handleBookService('groom-packages', 'Pre-Wedding Groom Package')}
               />
               <SlantedButton
                 label="Ask on WhatsApp"
@@ -185,89 +353,19 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
         </div>
       </section>
 
-      {/* Numbered 3-column lists for all 7 exact categories (62 total services, NO images, NO prices) */}
-      <section className="max-w-[1280px] mx-auto px-6 lg:px-10 space-y-10">
-        {SERVICE_CATEGORIES.map((category) => {
-          const isSuite = Boolean(category.featuredDark);
-          return (
-            <div
-              key={category.id}
-              id={`cat-${category.id}`}
-              className={`scroll-mt-28 rounded-2xl p-7 sm:p-10 ${
-                isSuite
-                  ? 'salon-glass-strong border-[#F5C928]'
-                  : 'salon-glass'
-              }`}
-            >
-              {/* Category Header */}
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 mb-7 border-b border-[#F5C928]/25">
-                <div className="flex items-start gap-4">
-                  <div
-                    className={`w-12 h-12 rounded-lg flex items-center justify-center shrink-0 ${
-                      isSuite
-                        ? 'bg-[#F5C928] text-[#05070B]'
-                        : 'bg-[#0B3B91]/45 border border-[#F5C928]/60 text-[#F5C928]'
-                    }`}
-                  >
-                    {getCategoryIcon(category.iconKey, 'w-5 h-5')}
-                  </div>
-                  <div>
-                    <p className="font-mono-index text-xs tracking-[0.22em] uppercase text-[#F5C928] mb-1">
-                      Category {category.index} · {category.services.length} Services
-                    </p>
-                    <h2 className="font-heading text-2xl sm:text-3xl font-semibold text-white">
-                      {category.name}
-                    </h2>
-                    <p className="text-sm sm:text-[15px] text-white/74 mt-1.5 max-w-2xl">
-                      {category.description}
-                    </p>
-                  </div>
-                </div>
-
-                {isSuite && (
-                  <p className="font-mono-index text-[11px] tracking-[0.2em] uppercase text-[#F5C928] shrink-0">
-                    Featured Dark Suite
-                  </p>
-                )}
-              </div>
-
-              {/* Numbered 3-column list */}
-              <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-4">
-                {category.services.map((serviceName, idx) => {
-                  const num = String(idx + 1).padStart(2, '0');
-                  return (
-                    <li
-                      key={serviceName}
-                      className="flex items-baseline gap-3.5 pb-3 border-b border-white/10"
-                    >
-                      <span className="font-mono-index text-xs text-[#F5C928] shrink-0">
-                        {num}
-                      </span>
-                      <span className="text-[15px] text-white/92 font-medium leading-snug">
-                        {serviceName}
-                      </span>
-                    </li>
-                  );
-                })}
-              </ol>
-            </div>
-          );
-        })}
-      </section>
-
-      {/* Bottom CTA card */}
-      <section className="max-w-[1000px] mx-auto px-6 mt-20">
-        <div className="salon-glass-strong rounded-2xl p-8 sm:p-12 text-center">
-          <p className="font-mono-index text-xs tracking-[0.24em] uppercase text-[#F5C928] mb-3">
-            Ready to Visit?
-          </p>
-          <h2 className="font-heading text-2xl sm:text-4xl font-semibold text-white mb-4">
-            Reserve Your Selected Services
-          </h2>
-          <p className="text-white/78 text-[15px] max-w-xl mx-auto mb-8 leading-relaxed">
-            Choose one or more services on our booking page and send your preferred date and time
-            directly to our desk on WhatsApp.
-          </p>
+      {/* Bottom White Callout Bar */}
+      <section className="bg-[#FFFFFF] text-[#05070B] border-y-2 border-[#F5C928]">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-10 py-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div>
+            <p className="luxury-spec-highlight text-xs text-[#0B3B91] mb-3">Ready to Visit?</p>
+            <h2 className="font-heading text-3xl sm:text-4xl font-bold text-luxury-ink mb-2">
+              Reserve Your Selected Services
+            </h2>
+            <p className="text-sm text-[#05070B]/80 max-w-2xl">
+              Choose one or more services on our booking page and send your preferred date and time
+              directly to our desk on WhatsApp.
+            </p>
+          </div>
           <SlantedButton
             label="Book Appointment"
             icon={<CalendarCheck className="w-4 h-4" strokeWidth={2.2} />}

@@ -4,8 +4,11 @@ import { SALON_INFO, SALON_LOGO_SRC } from '../data/salonData';
 interface TransparentLogoProps {
   className?: string;
   imgClassName?: string;
+  shadowClassName?: string;
   alt?: string;
   eager?: boolean;
+  /** When true, crops only the central logo band and keeps the authentic solid black background intact. */
+  preserveBlackBg?: boolean;
 }
 
 const cutoutCache = new Map<string, string>();
@@ -22,12 +25,16 @@ const inflightCache = new Map<string, Promise<string>>();
  *    so zero sky-blue appears anywhere in the strict 4-color palette.
  * 5. Tightly trims all empty transparent padding.
  */
-function processLogoToTransparentDataUrl(src: string): Promise<string> {
-  if (cutoutCache.has(src)) {
-    return Promise.resolve(cutoutCache.get(src)!);
+function processLogoToTransparentDataUrl(
+  src: string,
+  preserveBlackBg = false
+): Promise<string> {
+  const cacheKey = `${src}::${preserveBlackBg ? 'solid' : 'cutout'}`;
+  if (cutoutCache.has(cacheKey)) {
+    return Promise.resolve(cutoutCache.get(cacheKey)!);
   }
-  if (inflightCache.has(src)) {
-    return inflightCache.get(src)!;
+  if (inflightCache.has(cacheKey)) {
+    return inflightCache.get(cacheKey)!;
   }
 
   const promise = new Promise<string>((resolve) => {
@@ -170,6 +177,71 @@ function processLogoToTransparentDataUrl(src: string): Promise<string> {
           const chroma = maxC - minC;
           return lum <= lumMax && chroma <= chromaMax;
         };
+
+        if (preserveBlackBg) {
+          // Keep original solid black background and all portrait features 100% intact.
+          // Measure visible logo bounding box by brightness without mutating alpha.
+          let bMinX = w;
+          let bMaxX = 0;
+          let bMinY = h;
+          let bMaxY = 0;
+          for (let y = 0; y < h; y++) {
+            for (let x = 0; x < w; x++) {
+              const idx = (y * w + x) * 4;
+              const lum = 0.2126 * data[idx] + 0.7152 * data[idx + 1] + 0.0722 * data[idx + 2];
+              if (lum > 38) {
+                if (x < bMinX) bMinX = x;
+                if (x > bMaxX) bMaxX = x;
+                if (y < bMinY) bMinY = y;
+                if (y > bMaxY) bMaxY = y;
+              }
+            }
+          }
+
+          if (bMaxX > bMinX && bMaxY > bMinY) {
+            const solidH = bMaxY - bMinY;
+            const textZoneX = Math.floor(bMinX + (bMaxX - bMinX) * 0.255);
+            const barTop = Math.floor(bMinY + solidH * 0.84);
+            for (let y = barTop; y <= bMaxY; y++) {
+              for (let x = textZoneX; x <= bMaxX; x++) {
+                const idx = (y * w + x) * 4;
+                const r = data[idx];
+                const g = data[idx + 1];
+                const b = data[idx + 2];
+                if (b > 140 && g > 100 && r < 95) {
+                  const t = Math.max(0, Math.min(1, (x - textZoneX) / Math.max(1, bMaxX - textZoneX)));
+                  data[idx] = Math.round(245 * (1 - t) + 11 * t);
+                  data[idx + 1] = Math.round(201 * (1 - t) + 59 * t);
+                  data[idx + 2] = Math.round(40 * (1 - t) + 145 * t);
+                }
+              }
+            }
+            ctx.putImageData(imageData, 0, 0);
+
+            const padX = Math.round(solidH * 0.14);
+            const padY = Math.round(solidH * 0.1);
+            const sx = Math.max(0, bMinX - padX);
+            const sy = Math.max(0, bMinY - padY);
+            const sw = Math.min(w - sx, bMaxX - bMinX + 1 + padX * 2);
+            const sh = Math.min(h - sy, bMaxY - bMinY + 1 + padY * 2);
+
+            const outCanvas = document.createElement('canvas');
+            outCanvas.width = Math.max(1, sw);
+            outCanvas.height = Math.max(1, sh);
+            const outCtx = outCanvas.getContext('2d');
+            if (!outCtx) {
+              resolve(src);
+              return;
+            }
+            outCtx.fillStyle = '#000000';
+            outCtx.fillRect(0, 0, outCanvas.width, outCanvas.height);
+            outCtx.drawImage(canvas, sx, sy, sw, sh, 0, 0, sw, sh);
+            const dataUrl = outCanvas.toDataURL('image/png');
+            cutoutCache.set(cacheKey, dataUrl);
+            resolve(dataUrl);
+            return;
+          }
+        }
 
         // Step 2: Border edge flood-fill (removes outer black rectangle while protecting
         // enclosed portrait features: hair bun, beard, moustache)
@@ -345,7 +417,7 @@ function processLogoToTransparentDataUrl(src: string): Promise<string> {
         }
         outCtx.drawImage(canvas, outX, outY, outW, outH, 0, 0, outW, outH);
         const dataUrl = outCanvas.toDataURL('image/png');
-        cutoutCache.set(src, dataUrl);
+        cutoutCache.set(cacheKey, dataUrl);
         resolve(dataUrl);
       } catch {
         resolve(src);
@@ -355,28 +427,33 @@ function processLogoToTransparentDataUrl(src: string): Promise<string> {
     img.src = src;
   });
 
-  inflightCache.set(src, promise);
+  inflightCache.set(cacheKey, promise);
   return promise;
 }
 
 export const TransparentLogo: React.FC<TransparentLogoProps> = ({
   className = '',
   imgClassName = 'h-12 w-auto object-contain',
+  shadowClassName = 'drop-shadow-[0_6px_18px_rgba(0,0,0,0.45)]',
   alt = `${SALON_INFO.name} Official Logo`,
   eager = true,
+  preserveBlackBg = false,
 }) => {
-  const [cutoutUrl, setCutoutUrl] = useState<string | null>(() => cutoutCache.get(SALON_LOGO_SRC) ?? null);
+  const cacheKey = `${SALON_LOGO_SRC}::${preserveBlackBg ? 'solid' : 'cutout'}`;
+  const [cutoutUrl, setCutoutUrl] = useState<string | null>(
+    () => cutoutCache.get(cacheKey) ?? null
+  );
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     let active = true;
-    processLogoToTransparentDataUrl(SALON_LOGO_SRC).then((url) => {
+    processLogoToTransparentDataUrl(SALON_LOGO_SRC, preserveBlackBg).then((url) => {
       if (active) setCutoutUrl(url);
     });
     return () => {
       active = false;
     };
-  }, []);
+  }, [preserveBlackBg]);
 
   if (failed) {
     return (
@@ -399,7 +476,7 @@ export const TransparentLogo: React.FC<TransparentLogoProps> = ({
           referrerPolicy="no-referrer"
           draggable={false}
           onError={() => setFailed(true)}
-          className={`block bg-transparent drop-shadow-[0_6px_18px_rgba(0,0,0,0.45)] ${imgClassName}`}
+          className={`block bg-transparent ${shadowClassName} ${imgClassName}`}
         />
       ) : (
         <div
