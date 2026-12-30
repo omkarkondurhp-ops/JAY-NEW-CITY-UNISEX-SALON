@@ -2,13 +2,11 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   Clock,
-  Crown,
   MapPin,
 } from 'lucide-react';
 import { MARQUEE_ITEMS, PageRoute, SALON_INFO } from '../data/salonData';
 import { TransparentLogo } from '../components/TransparentLogo';
 import { SALON_INSTRUMENTS } from '../components/SalonInstruments';
-import { FounderPortrait } from '../components/FounderPortrait';
 import { TiltFrame } from '../components/TiltFrame';
 import { playLuxuryChime } from '../utils/chime';
 
@@ -57,8 +55,6 @@ export const HomePage: React.FC<HomePageProps> = () => {
     }, SPREAD_DURATION_MS);
   }, []);
 
-  const [founderFirst, ...founderRest] = SALON_INFO.founder.split(' ');
-  const founderLast = founderRest.join(' ');
 
   return (
     <div className="bg-[#05070B] text-white">
@@ -311,111 +307,7 @@ export const HomePage: React.FC<HomePageProps> = () => {
         </div>
       </div>
 
-      {/* 3. 2027 MUSEUM-WHITE HOLOGRAPHIC 3D OWNER CHAMBER (ZERO salon history) */}
-      <section className="relative bg-[#FFFFFF] text-[#05070B] py-24 sm:py-32 overflow-hidden">
-        {/* Crisp geometric blue/gold background slices */}
-        <div
-          className="pointer-events-none hidden lg:block absolute top-0 right-0 bottom-0 w-1/3 bg-[#05070B]/[0.03] border-l border-[#0B3B91]/15"
-          aria-hidden="true"
-        />
-
-        <div className="relative max-w-[1240px] mx-auto px-6 lg:px-12">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-20 items-center">
-            {/* Left: Interactive 3D Mouse-Tilt Owner Portrait Chamber */}
-            <motion.div
-              className="md:col-span-6 flex justify-center"
-              initial={{ opacity: 0, y: 36, scale: 0.94 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <TiltFrame maxTilt={9} className="w-full max-w-[430px]">
-                <div className="relative group p-2">
-                  {/* Stepped Royal Blue & Gold Spatial Backing */}
-                  <div
-                    className="pointer-events-none absolute -bottom-4 -right-4 w-full h-full bg-[#0B3B91] tech-chamfer opacity-95"
-                    aria-hidden="true"
-                  />
-                  <div
-                    className="pointer-events-none absolute -top-2.5 -left-2.5 w-24 h-24 border-t-[3px] border-l-[3px] border-[#F5C928]"
-                    aria-hidden="true"
-                  />
-
-                  {/* Uncropped Portrait with Glass Specular Sheen */}
-                  <div className="relative z-10 overflow-hidden bg-[#05070B] shadow-[0_30px_68px_rgba(5,7,11,0.34)]">
-                    <FounderPortrait variant="light-context" className="shadow-none" />
-
-                    <span
-                      className="portrait-sheen-sweep pointer-events-none absolute inset-y-0 left-0 w-1/2"
-                      style={{
-                        background:
-                          'linear-gradient(90deg, transparent 0%, rgba(255,243,176,0.48) 50%, transparent 100%)',
-                      }}
-                      aria-hidden="true"
-                    />
-                    <span
-                      className="portrait-sheen-hover pointer-events-none absolute inset-y-0 left-0 w-1/2 opacity-0"
-                      style={{
-                        background:
-                          'linear-gradient(90deg, transparent 0%, rgba(255,243,176,0.45) 50%, transparent 100%)',
-                      }}
-                      aria-hidden="true"
-                    />
-                  </div>
-                </div>
-              </TiltFrame>
-            </motion.div>
-
-            {/* Right: Bold Spatial Owner Console Identity */}
-            <motion.div
-              className="md:col-span-6 flex flex-col items-center md:items-start text-center md:text-left"
-              initial={{ opacity: 0, x: 28 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.8, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <div className="inline-flex items-center gap-3 px-4 py-2 mb-6 bg-[#05070B] text-[#F5C928] tech-chamfer-sm border border-[#F5C928]">
-                <Crown className="w-4 h-4 text-[#F5C928]" strokeWidth={2.2} aria-hidden="true" />
-                <span className="font-heading text-xs font-bold tracking-[0.2em] uppercase">
-                  Meet The Owner
-                </span>
-              </div>
-
-              <h2
-                className="font-heading font-bold uppercase tracking-[0.11em] leading-[1.04] text-luxury-ink mb-6"
-                style={{ fontSize: 'clamp(2.5rem, 5vw, 4.3rem)' }}
-              >
-                <span className="block">{founderFirst}</span>
-                {founderLast && <span className="block">{founderLast}</span>}
-              </h2>
-
-              <motion.div
-                initial={{ scaleX: 0 }}
-                whileInView={{ scaleX: 1 }}
-                viewport={{ once: true, amount: 0.4 }}
-                transition={{ duration: 0.75, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                style={{ transformOrigin: 'left center' }}
-                className="h-[3px] w-44 bg-gradient-to-r from-[#F5C928] via-[#0B3B91] to-[#F5C928] mb-6"
-                aria-hidden="true"
-              />
-
-              <p className="font-heading text-sm sm:text-base font-bold uppercase tracking-[0.16em] text-[#05070B] mb-5">
-                Owner &amp; Founder
-                <span className="mx-2.5 text-[#F5C928]" aria-hidden="true">
-                  ◆
-                </span>
-                <span className="text-[#0B3B91]">{SALON_INFO.shortName}</span>
-              </p>
-
-              <p className="text-base sm:text-lg font-semibold text-[#05070B]/85 leading-relaxed max-w-md">
-                “The visionary behind every chair at {SALON_INFO.name}.”
-              </p>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. 2027 PANORAMIC LAUNCH DECK CTA */}
+      {/* 3. 2027 PANORAMIC LAUNCH DECK CTA */}
       <section className="relative bg-[#05070B] px-3 sm:px-6 pt-16 pb-8">
         <div className="max-w-[1400px] mx-auto tech-pod-royal tech-chamfer p-8 sm:p-12 lg:p-16 overflow-hidden">
           <div className="max-w-3xl mx-auto text-center">
